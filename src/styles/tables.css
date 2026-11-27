@@ -1,0 +1,261 @@
+.ruled-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2px solid var(--rule);
+  background: var(--pad-fill);
+}
+.ruled-table th,
+.ruled-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--rule-soft);
+  text-align: left;
+  vertical-align: top;
+}
+.ruled-table thead th {
+  border-bottom: 2px solid var(--rule);
+  color: var(--ink-soft);
+  font-family: var(--font-display-stack);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ruled-table tbody th {
+  font-weight: 600;
+}
+.ruled-table__no {
+  width: 64px;
+  color: var(--ink-soft);
+  font-family: var(--font-mono-stack);
+  font-size: 0.85rem;
+}
+.results-table__result {
+  font-family: var(--font-display-stack);
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.results-table__sub {
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+/* Bill of materials */
+.bom__index {
+  position: sticky;
+  top: 62px;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  margin: 0 0 40px;
+  padding: 0;
+  border: 2px solid var(--rule);
+  background: var(--pad);
+  list-style: none;
+}
+.bom__index li {
+  position: relative;
+  border-right: 1px solid var(--rule-soft);
+}
+.bom__index li:last-child {
+  border-right: 0;
+}
+.bom__index a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 76px;
+  padding: 8px 10px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.bom__index a:hover {
+  background: var(--blue-wash);
+}
+.bom__index-no {
+  font-family: var(--font-display-stack);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.bom__index-title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.bom__circle {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    stroke-dashoffset 420ms var(--ease-out),
+    opacity 120ms linear;
+}
+.bom__index li[data-circled="true"] .bom__circle {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+.bom__groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+.bom__group {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.bom__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  text-transform: none;
+}
+.bom__stock {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+.bom__group-title {
+  font-family: var(--font-display-stack);
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.bom__group-context {
+  color: var(--ink-soft);
+  font-family: var(--font-body-stack);
+  font-size: 1rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.bom__table tbody th {
+  font-weight: 400;
+}
+.bom__table tr[data-core="true"] th {
+  font-weight: 600;
+}
+.bom__table tr[data-active="true"] {
+  background: var(--blue-wash);
+}
+.bom__skill {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bom__none {
+  color: var(--ink-soft);
+}
+.bom__used {
+  color: var(--blue);
+  font-family: var(--font-mono-stack);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 1023px) {
+  .bom__groups {
+    grid-template-columns: 1fr;
+  }
+  .bom__index {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .bom__index li:nth-child(5) {
+    border-right: 0;
+  }
+  .bom__index li:nth-child(-n + 5) {
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .bom__index-title {
+    display: none;
+  }
+  .bom__index a {
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+  }
+}
+@media (max-width: 699px) {
+  .ruled-table th,
+  .ruled-table td {
+    padding: 10px 12px;
+  }
+  .results-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .results-table tr {
+    display: grid;
+    grid-template-columns: 56px 1fr auto;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .results-table td,
+  .results-table th {
+    border-bottom: 0;
+  }
+  .results-table td:nth-child(3) {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .results-table td:nth-child(4),
+  .results-table td:nth-child(5) {
+    grid-column: 2 / -1;
+    padding-top: 0;
+  }
+}
+
+/* Narrow screens: the materials tables wrap instead of forcing a sideways scroll. */
+.bom__table {
+  table-layout: fixed;
+}
+.bom__table thead th:first-child {
+  width: 64px;
+}
+.bom__table thead th:last-child {
+  width: 30%;
+}
+.bom__table tbody th {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 699px) {
+  .bom__table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .bom__table tr {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .bom__table td,
+  .bom__table th {
+    border-bottom: 0;
+  }
+  .bom__table td.bom__used {
+    grid-column: 2;
+    padding-top: 0;
+  }
+}

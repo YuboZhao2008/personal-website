@@ -1,0 +1,209 @@
+/* Worked problems */
+.problems {
+  display: flex;
+  flex-direction: column;
+  gap: 100px;
+}
+.problem {
+  scroll-margin-top: 80px;
+}
+.problem__head,
+.appendix-card__head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+.problem__no {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+  border: 2px solid var(--rule);
+  background: var(--pad-fill);
+  font-family: var(--font-display-stack);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.problem__no--small {
+  width: 60px;
+  height: 60px;
+  font-size: 2.25rem;
+}
+.problem__title {
+  font-size: var(--text-2xl);
+}
+.problem__category {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.problem__head .stamp {
+  font-size: 1.05rem;
+}
+.problem__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  margin-top: 32px;
+}
+.problem:nth-child(even) .problem__figure {
+  order: -1;
+}
+.problem__figure {
+  position: sticky;
+  top: 100px;
+  margin: 0;
+  border: 2px solid var(--rule);
+  background: var(--pad-fill);
+}
+.problem__caption {
+  padding: 10px 16px;
+  border-top: 1px solid var(--rule);
+  color: var(--ink-soft);
+  font-size: 1rem;
+}
+.problem__fig-no {
+  color: var(--ink);
+  font-family: var(--font-display-stack);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.worked {
+  margin: 0;
+  border-top: 2px solid var(--rule);
+}
+.worked__row {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.worked__key {
+  padding-top: 2px;
+  font-family: var(--font-display-stack);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.worked dd {
+  max-width: 62ch;
+  margin: 0;
+}
+.worked__steps {
+  margin: 0;
+  padding-left: 1.4em;
+  list-style: decimal;
+}
+.worked__steps li + li {
+  margin-top: 8px;
+}
+.worked__steps li::marker {
+  font-family: var(--font-display-stack);
+  font-weight: 700;
+}
+.worked__result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-left: -4px;
+}
+.worked--compact .worked__row {
+  grid-template-columns: 84px 1fr;
+  gap: 14px;
+  padding: 10px 0;
+  font-size: 1.0625rem;
+}
+
+.appendix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+.appendix-card {
+  padding: 20px;
+  border: 2px solid var(--rule);
+  background: var(--pad-fill);
+  scroll-margin-top: 80px;
+}
+.appendix-card__head {
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.appendix-card__title {
+  font-size: var(--text-xl);
+}
+.appendix-card .stamp {
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 1023px) {
+  .problem__body,
+  .appendix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .problem:nth-child(even) .problem__figure {
+    order: 0;
+  }
+  .problem__figure {
+    position: static;
+  }
+}
+@media (max-width: 699px) {
+  .problem__head,
+  .appendix-card__head {
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+  }
+  .problem__head .stamp,
+  .appendix-card__head .stamp {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+  .problem__no {
+    width: 60px;
+    height: 60px;
+    font-size: 2.25rem;
+  }
+  .worked__row,
+  .worked--compact .worked__row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+  .appendix-card {
+    padding: 14px;
+  }
+}
+
+.materials-line {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 2px solid var(--rule);
+  font-size: 1rem;
+}
+.materials-line__key {
+  font-family: var(--font-display-stack);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.worked--compact + .materials-line {
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 14px;
+}
+@media (max-width: 699px) {
+  .materials-line,
+  .worked--compact + .materials-line {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+}

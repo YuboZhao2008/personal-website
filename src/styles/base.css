@@ -1,0 +1,262 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--u) * 5);
+  scrollbar-color: var(--ink-soft) var(--pad);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: var(--font-body-stack);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  background-color: var(--pad);
+  /* Grid lines are centred on the viewport so the 1200px sheet edges land on major lines. */
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    100px 100px,
+    100px 100px,
+    20px 20px,
+    20px 20px;
+  background-position:
+    calc(50% + 50px) 0,
+    calc(50% + 50px) 0,
+    calc(50% + 10px) 0,
+    calc(50% + 10px) 0;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--blue);
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--pad);
+}
+
+a {
+  color: var(--blue);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--font-display-stack);
+  font-weight: 700;
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+code,
+kbd,
+samp,
+.mono {
+  font-family: var(--font-mono-stack);
+  font-size: 0.875em;
+  font-variant-ligatures: none;
+}
+
+table {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: fixed;
+  left: var(--u);
+  top: var(--u);
+  z-index: 100;
+  padding: 10px 20px;
+  background: var(--ink);
+  color: var(--pad);
+  font-family: var(--font-display-stack);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
+.container {
+  width: min(var(--container), calc(100% - var(--u) * 2));
+  width: min(var(--container), round(down, 100% - var(--u) * 2, var(--u)));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Field labels inside ruled cells, never above headings. */
+.label {
+  font-family: var(--font-display-stack);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.sample-note {
+  font-family: var(--font-display-stack);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+/* Buttons are drafting-ink rectangles. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  background: var(--pad);
+  color: var(--ink);
+  font-family: var(--font-display-stack);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+.btn:hover {
+  background: var(--ink);
+  color: var(--pad);
+  text-decoration: none;
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn[disabled] {
+  cursor: not-allowed;
+  border-color: var(--rule-soft);
+  color: var(--ink-soft);
+  background: transparent;
+}
+.btn--primary {
+  background: var(--ink);
+  color: var(--pad);
+}
+.btn--primary:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.btn--small {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 0.875rem;
+}
+.btn[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--pad);
+}
+
+/* Rubber stamps. Status stamps are graphite or blue; red marks a failure. */
+.stamp {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 3px solid currentColor;
+  font-family: var(--font-display-stack);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: rotate(var(--stamp-tilt, -4deg));
+  mix-blend-mode: multiply;
+}
+.stamp--ink {
+  color: var(--ink);
+}
+.stamp--blue {
+  color: var(--blue);
+}
+.stamp--red {
+  color: var(--red);
+}
+
+@keyframes stamp-land {
+  from {
+    opacity: 0;
+    transform: rotate(var(--stamp-tilt, -4deg)) scale(1.6);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(var(--stamp-tilt, -4deg)) scale(1);
+    filter: blur(0);
+  }
+}
+@keyframes ink-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

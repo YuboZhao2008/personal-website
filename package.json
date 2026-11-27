@@ -10,7 +10,8 @@
     "start": "next start --hostname 0.0.0.0",
     "lint": "eslint .",
     "typecheck": "next typegen && tsc --noEmit",
-    "test:browser": "node scripts/check-browser.mjs"
+    "test:browser": "node scripts/check-browser.mjs",
+    "test:unit": "node --test --experimental-test-coverage --test-coverage-include=\"src/lib/**\" --test-coverage-include=\"src/data/**\" \"src/**/*.test.ts\""
   },
   "dependencies": {
     "lucide-react": "^0.577.0",

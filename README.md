@@ -1,67 +1,70 @@
 # Yubo Zhao — Personal Portfolio
 
-An engineering portfolio showcasing work across software engineering, AI / machine learning, reinforcement learning, computer vision, robotics, and intelligent systems.
+An engineering portfolio for software engineering and AI / machine learning work, drawn as an engineer's computation pad: every project is a worked problem, and the first sheet solves one live.
 
 [Live Website](https://personal-website-one-pi-86.vercel.app) · [Architecture](#architecture) · [Run locally](#local-development) · [GitHub](https://github.com/YuboZhao2008) · [Résumé](https://personal-website-one-pi-86.vercel.app/resume.pdf)
 
-![Current portfolio homepage with charcoal and lime typography, a computational surface, résumé access, and engineering highlights](docs/images/portfolio-homepage-2026-09.png)
+![Portfolio homepage on green engineering paper: the name in drafting capitals beside a live regression-gate run that ends in a red BLOCKED stamp](docs/images/portfolio-homepage-2026-11.png)
 
 ## Overview
 
-Yubo Zhao's personal portfolio brings together projects, engineering experience, competition achievements, and technical skills as a Software Engineering student at the University of Waterloo. A single-page layout pairs project descriptions and engineering notes with custom SVG and CSS visualizations.
+Yubo Zhao is a Software Engineering student at the University of Waterloo. The page is a stack of numbered sheets on a 5 mm grid: a live gate run, profile, experience, ten worked problems, results, a bill of materials, and a sign-off.
 
-Featured work includes Jarvis, RoomRead, the Warcraft III Reinforcement Learning Agent, Brain Tumor MRI Classification, Gesture-Controlled Drawing Interface, and Future-Sim. RoomRead connects provenance-first research with profile-specific pitch analysis. The Warcraft project focuses on the environment and control infrastructure for real-time RTS reinforcement learning; learned policies are still in development.
+Each project is set as **Given / Find / Solution / Limits / Result**, with a status stamp (Built, Prototype, Testbed, Research prototype). Honest limits stay on the page: the Warcraft III project is a testbed, not a trained agent; the MRI classifier is a research prototype, not a diagnostic tool.
 
-The robotics background includes three consecutive FTC World Championship qualifications, a 2024 FTC World Championship team result of 2nd Place Globally, and a VEX IQ Robotics Skills team result of 1st Place in the Middle School Division (Dallas, Grade 8).
+Projects, in order: Code Review & Regression Gate Engine, Lecture Tutor, Pinch Pilot, RoomRead, CPU Tensor Storage Diff, Warcraft III Reinforcement Learning Testbed, Brain Tumor MRI Classification, Jarvis, Gesture-Controlled Drawing Interface, Future-Sim.
 
 ## Tech Stack
 
-| Area                   | Technologies                                      |
-| ---------------------- | ------------------------------------------------- |
-| Framework              | Next.js 16 App Router, React 19                   |
-| Language               | TypeScript with strict checking                   |
-| Styling                | Tailwind CSS 4, authored CSS, Lucide icons        |
-| Interaction and motion | React state, CSS animations, IntersectionObserver |
-| Validation             | ESLint, TypeScript, Playwright Core, axe-core     |
+| Area                   | Technologies                                                     |
+| ---------------------- | ---------------------------------------------------------------- |
+| Framework              | Next.js 16 App Router, React 19                                  |
+| Language               | TypeScript with strict checking                                  |
+| Styling                | Authored CSS on design tokens, Tailwind CSS 4 preflight, Lucide  |
+| Type                   | Barlow Condensed, Barlow, JetBrains Mono (self-hosted WOFF2)     |
+| Interaction and motion | React reducers, CSS keyframes, `requestAnimationFrame`           |
+| Validation             | `node:test`, ESLint, TypeScript, Playwright Core, axe-core       |
 
 ## Highlights
 
-- **Responsive layouts:** custom desktop and mobile compositions, with a native modal mobile navigation dialog that handles keyboard focus, Escape, and viewport changes.
-- **Interactive technical illustrations:** a computational surface, multimodal architecture diagram, RoomRead source–evidence–analysis pipeline, Warcraft observation–policy–action loop, gesture landmark selector, and deterministic world-state controls. These illustrate the featured work; they do not run its AI models or process camera input.
-- **Motion controls:** support for `prefers-reduced-motion`, an ambient animation pause/resume control, and offscreen animation pausing.
-- **Content available without JavaScript:** prerendered portfolio content and native HTML disclosures for project notes and additional skills.
-- **Structured content:** centralized profile data and typed project records select their presentation and visualization, while shared components render experience, achievements, and skills.
-- **Public evidence and résumé:** project links render only when configured with valid HTTPS destinations; the public résumé PDF is linked from the hero and contact section.
-- **Search and sharing metadata:** a generated 1200 × 630 sharing image, plus canonical and sitemap URLs derived from an optional configured origin.
+- **Live regression gate (sheet 01):** a sample change passes review, but `POST /tasks {"title": ""}` returns 201 instead of 400, so the run stamps BLOCKED. *Apply fix* reruns it to VERIFIED. Step and Replay walk the run one line at a time.
+- **Interactive figures:** citation jumps in a sample lecture (Lecture Tutor), a pinch threshold with a frame-loss safeguard (Pinch Pilot), claim-to-excerpt tracing with contradictions and abstention (RoomRead), shared-storage accounting where 14 MiB of tensors retain 8 MiB (Tensor Storage Diff), and one tick of the observe-and-act loop (Warcraft III). All demo data is synthetic and labelled; the figures illustrate the projects, they do not run them.
+- **Bill of materials:** each skill lists the problems that use it; pointing at one circles those problems.
+- **Title-block navigation:** a sticky drawing title strip with a live *Sheet nn of 08* counter and a modal sheet index on small screens.
+- **Motion:** one authored moment (the gate run writing itself out), stamps that land once, and a desktop drafting crosshair with a mm readout. All of it respects `prefers-reduced-motion` and the footer motion toggle.
+- **Works without JavaScript:** every sheet is server-rendered; the gate prerenders in its final BLOCKED state.
 
 ## Architecture
 
 ```text
 src/
-├── app/          Page composition, layout, global CSS, metadata routes
-├── components/   Sections, navigation, project displays, interactive diagrams
-├── data/         Typed portfolio content and site configuration
-└── styles/       Styles for navigation, hero, projects, and other sections
+├── app/                 Layout, page composition, global CSS, metadata and share-image routes
+├── components/
+│   ├── pad/             Sheet frame, stamps, title-block nav, crosshair, motion toggle
+│   ├── sheets/          One component per sheet
+│   ├── problem/         Worked-problem layout for featured and appendix projects
+│   └── figures/         Interactive figures (client islands)
+├── data/                Typed content: profile.ts, projects.ts, links.ts, site.ts
+├── fonts/               Self-hosted WOFF2 files
+├── hooks/               useMotionAllowed
+├── lib/                 Pure, unit-tested logic for each figure (gate, tensor, pinch, tutor, skills, nav, pad)
+└── styles/              tokens.css, base.css and one stylesheet per surface
 scripts/
-└── check-browser.mjs   Browser and accessibility validation
-docs/
-└── images/       Curated README screenshots
+└── check-browser.mjs    Browser, interaction and accessibility checks
 ```
 
-[`src/app/page.tsx`](src/app/page.tsx) composes the page from reusable sections. Server Components render the content, with Client Components handling navigation, diagram state, and motion. The home page, crawler metadata, and sharing image are prerendered during the production build.
+Server Components render the content. Each figure is a small Client Component whose state lives in a pure reducer under `src/lib/`, so the behaviour is tested without a browser.
 
 ## Local Development
 
-Use **Node.js 24** and npm, matching the validated development runtime. From the cloned repository:
+Use **Node.js 24** and npm. From the cloned repository:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). `npm ci` installs the versions recorded in the lockfile. On Windows, use `npm.cmd` if PowerShell blocks `npm.ps1`.
-
-No environment variables or API credentials are required. For local metadata testing, copy [`.env.example`](.env.example) to `.env.local` and set the optional `SITE_URL`.
+Open [localhost:3000](http://localhost:3000). No environment variables or API credentials are required. For local metadata testing, copy [`.env.example`](.env.example) to `.env.local` and set the optional `SITE_URL`. Fonts are bundled, so the build needs no network access.
 
 ## Production Build
 
@@ -70,60 +73,37 @@ npm run build
 npm start
 ```
 
-The production server uses [localhost:3000](http://localhost:3000). Stop any development server using that port first.
-
 ## Validation
 
 ```sh
 npm run typecheck
 npm run lint
+npm run test:unit
 npm run build
 ```
 
-Type-checking generates Next.js route declarations before running TypeScript, so it also works before the first development server or build.
+`test:unit` runs the `node:test` suites beside each module in `src/lib/` and `src/data/projects.test.ts` (content integrity: order, scope statements, one reported metric, no per-project links), with coverage.
 
-With a development or production server running, use a second terminal for browser validation:
+With a development or production server running, run the browser checks in a second terminal:
 
 ```sh
 npm run test:browser
 ```
 
-Use the same `SITE_URL` value as the tested build when running the suite so metadata assertions match that build.
+They cover eleven viewport widths from 320 to 1920 px for overflow, axe-core WCAG A/AA scans, console and network errors, link safety, layout shift, rendering without JavaScript, and each interactive flow (gate fix, citation jump, pinch safeguard, tensor totals, claim tracing, loop tick, bill-of-materials highlight, sheet counter, mobile sheet index). `BASE_URL` defaults to `http://localhost:3000` (the dev server only serves its scripts to that origin). Screenshots are written to the ignored `test-results/`.
 
-The suite checks eleven viewport widths from 320 to 1920 pixels, horizontal overflow, keyboard and touch interactions, mobile focus isolation and restoration, disclosures, motion preferences, punctuation, optional links, diagram bounds and mobile label sizes, production metadata, browser errors, and content without JavaScript. RoomRead checks cover project order and numbering, its explicit pipeline renderer, readable labels, mobile stacking, disclosures, motion, absent evidence links, and meaningful no-JavaScript copy. Warcraft-specific checks cover its control-loop diagram, stacked layout, readable labels, and ambient motion. axe-core scans representative mobile, tablet, and desktop widths for WCAG A/AA rule violations.
-
-| Browser test option | Default / usage                                                                                                           |
-| ------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `BASE_URL`          | `http://127.0.0.1:3000`; override to test another local port or the deployed site                                         |
-| `BROWSER_PATH`      | Standard Windows Chrome installation; set an absolute path to an installed Chrome or Chromium executable on other systems |
-
-Playwright Core uses an existing browser and does not download one. Test screenshots and reports are written to ignored `test-results/`.
-
-The [README screenshot](docs/images/portfolio-homepage-2026-09.png) was captured directly from the live production homepage on September 25, 2026, at 1440 × 1000 with reduced motion and no browser chrome. To refresh it with the suite, set `BASE_URL` and `SITE_URL` to the live production origin, run `npm run test:browser`, review `test-results/hero-1440.png`, and copy it into `docs/images/` with a dated filename. Update both README image references and remove the previous cover only when it is no longer referenced.
+The [README screenshot](docs/images/portfolio-homepage-2026-11.png) was captured from a local development build on November 27, 2026, at 1440 × 1000 with reduced motion and no browser chrome.
 
 ## Content Management
 
-Edit [`src/data/profile.ts`](src/data/profile.ts) for profile information, education, projects, experience, achievements, skills, navigation links, and social destinations. Edit [`src/data/site.ts`](src/data/site.ts) for the site title, description, and origin handling.
+- [`src/data/projects.ts`](src/data/projects.ts): the ten worked problems. Each has `given`, `find`, `solution`, `limits`, `result`, `tags`, a `status`, a `tier` (`featured` with a `figure`, or `appendix`) and an optional `metric` with its measurement context. Keep the order and scope statements in step with `projects.test.ts`.
+- [`src/data/profile.ts`](src/data/profile.ts): profile, education, experience, achievements, skill groups, socials and the `sheets` list that numbers the page.
+- [`src/data/site.ts`](src/data/site.ts): title, description and origin handling.
 
-Each project includes an ID, description, technologies, engineering notes, a `presentation` (`flagship`, `case-study`, or `secondary`), and a `visual` (`intelligence`, `roomread`, `warcraft`, `medical`, `gesture`, or `simulation`). Optional `evaluation` data includes measurement context. `originalTitle` preserves a formal or résumé project name when its display title is clarified.
-
-When adding projects, review the section introduction in `src/components/content-sections.tsx`; the section counter and browser checks use the configured project count. Adding a new visualization also requires extending the `Project` type and `ProjectVisual` renderer. Substantial diagrams have standalone components, including `jarvis-visual.tsx`, `roomread-visual.tsx`, and `warcraft-visual.tsx`. Gesture-Controlled Drawing Interface and Future-Sim use `secondary` presentation, sharing a compact row on larger screens and stacking on mobile. Shared section copy lives in the components.
-
-| Configuration in `src/data/profile.ts`                                               | Behavior                                                                                            |
-| ------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------- |
-| `profile.socials.resume`                                                             | HTTPS résumé URL or site-relative PDF path; enables **View Résumé** in the hero and contact section |
-| `profile.socials.github`                                                             | Your verified GitHub profile URL; shown in contact                                                  |
-| `profile.opportunity.targetRoles`                                                    | Concise areas of interest, shown subtly in contact                                                  |
-| `profile.opportunity.status` / `availability`                                        | Optional confirmed opportunity status and availability text; no date is assumed                     |
-| Project `repositoryUrl`, `demoUrl`, `caseStudyUrl`                                   | Optional evidence actions; only configured HTTPS destinations render                                |
-| Achievement `verificationUrl`, `team`, `teamNumber`, `resultDetail`, `scope`, `year` | Optional verification and context; missing fields remain hidden                                     |
-
-Keep unknown values `null` (or an empty `targetRoles` array). Evidence URLs are unset until the corresponding work is ready to share. The résumé is served from `public/resume.pdf` at `/resume.pdf`; replace that file to update it. Both résumé actions open in a new tab. Link handling is centralized in `src/data/links.ts`.
+Projects carry no individual links; the portfolio links one GitHub profile. The résumé is served from `public/resume.pdf` at `/resume.pdf`. Link handling is centralized in `src/data/links.ts`. Design decisions are recorded in [`DESIGN.md`](DESIGN.md) and product facts in [`PRODUCT.md`](PRODUCT.md).
 
 ## Deployment
 
 The site runs on Vercel with `main` as the production branch. Pushes to `main` trigger production deployments through [Vercel's Git integration](https://vercel.com/docs/git); branch changes use preview deployments. The project uses the repository root, Node.js 24.x, `npm ci`, `npm run build`, and the default [Next.js settings](https://vercel.com/docs/frameworks/full-stack/nextjs).
 
-`SITE_URL` is configured in Vercel's Production environment as `https://personal-website-one-pi-86.vercel.app`. It supplies canonical, sitemap, and sharing-image URLs at build time. It remains optional locally: when unset, those absolute URLs are omitted while the site and `/share-image` still work. Keep it unset in Preview unless previews should use the production canonical origin.
-
-A custom domain can be added later. When changing the primary domain, update production `SITE_URL`, the public website and résumé links in this README, and GitHub's **About → Website** field, then rebuild to apply the metadata change.
+`SITE_URL` is configured in Vercel's Production environment as `https://personal-website-one-pi-86.vercel.app`. It supplies canonical, sitemap, and sharing-image URLs at build time. It remains optional locally: when unset, those absolute URLs are omitted while the site and `/share-image` still work.

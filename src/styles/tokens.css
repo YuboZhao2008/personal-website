@@ -1,0 +1,35 @@
+:root {
+  color-scheme: light;
+
+  /* Pad and inks. Red is reserved for failures, stamps and circled marks. */
+  --pad: #e5edd9;
+  --pad-fill: rgb(229 237 217 / 0.94);
+  --grid-minor: rgb(88 132 66 / 0.1);
+  --grid-major: rgb(88 132 66 / 0.2);
+  --ink: #1d2326;
+  --ink-soft: #435046;
+  --rule: #1d2326;
+  --rule-soft: rgb(29 35 38 / 0.28);
+  --red: #b42d1a;
+  --blue: #1d3787;
+  --blue-wash: rgb(29 55 135 / 0.1);
+
+  /* The page grid: 20px = 5 mm, a heavier line every 100px. */
+  --u: 20px;
+  --container: 1200px;
+
+  --font-display-stack: var(--font-display), "Arial Narrow", sans-serif;
+  --font-body-stack: var(--font-body), system-ui, sans-serif;
+  --font-mono-stack: var(--font-mono), ui-monospace, monospace;
+
+  --text-sm: 0.875rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.25rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  --text-hero: clamp(3.4rem, 1.6rem + 7.4vw, 6.25rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+}

@@ -23,3 +23,10 @@ Desktop.ini
 .vscode/
 *.swp
 *.swo
+
+# Design-tool working files (review screenshots, decision pages) and local app config.
+# DESIGN.md, .impeccable/design.json and .impeccable/surfaces/ stay tracked.
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.claude/

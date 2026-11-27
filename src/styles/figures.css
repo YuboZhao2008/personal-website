@@ -1,0 +1,175 @@
+.fig {
+  padding: 20px;
+}
+.fig__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.fig__jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  margin-top: 12px;
+  color: var(--blue);
+}
+
+/* Shared SVG drafting marks */
+.svg-box rect {
+  fill: var(--pad);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.svg-box .svg-box--fail {
+  stroke: var(--red);
+}
+.svg-text text {
+  fill: var(--ink);
+  font-family: var(--font-display-stack);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.svg-text .svg-text--fail,
+.svg-text--fail {
+  fill: var(--red);
+}
+.svg-line path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.svg-line .svg-line--fail {
+  stroke: var(--red);
+}
+.svg-block line {
+  stroke: var(--red);
+  stroke-width: 4;
+}
+.svg-note {
+  fill: var(--ink-soft);
+  font-family: var(--font-mono-stack);
+  font-size: 13px;
+}
+.svg-mark path {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.svg-mark .svg-mark--fail {
+  stroke: var(--red);
+}
+.svg-ink-fill {
+  fill: var(--ink);
+}
+
+/* Lecture tutor */
+.tutor {
+  display: grid;
+  gap: 16px;
+}
+.tutor__doc {
+  display: grid;
+  gap: 10px;
+}
+.tutor__page {
+  min-height: 210px;
+  padding: 16px 20px;
+  border: 1px solid var(--rule);
+  background: rgb(255 255 255 / 0.5);
+  transition: background-color var(--dur) var(--ease-out);
+}
+.tutor__page[data-cited="true"] {
+  outline: 3px solid var(--blue);
+  outline-offset: -3px;
+  background: var(--blue-wash);
+}
+.tutor__heading {
+  margin-top: 8px;
+  font-family: var(--font-display-stack);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.tutor__text {
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+.tutor__formula {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px dashed var(--ink-soft);
+  background: transparent;
+  color: var(--ink);
+  font-size: 1rem;
+  text-align: center;
+  cursor: pointer;
+}
+.tutor__formula:hover {
+  border-color: var(--blue);
+}
+.tutor__formula[aria-pressed="true"] {
+  border: 2px dashed var(--blue);
+  background: var(--blue-wash);
+}
+.tutor__formula--static {
+  border-style: solid;
+  cursor: default;
+}
+.tutor__thumbs {
+  display: flex;
+  gap: 8px;
+}
+.tutor__thumb {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--rule);
+  background: var(--pad);
+  color: var(--ink);
+  font-family: var(--font-mono-stack);
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+.tutor__thumb[aria-current="page"] {
+  background: var(--ink);
+  color: var(--pad);
+}
+.tutor__chat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.tutor__chat .btn {
+  text-transform: none;
+  letter-spacing: 0.02em;
+  min-height: 40px;
+  padding-block: 8px;
+  line-height: 1.3;
+  text-align: left;
+}
+.tutor__answer {
+  font-size: 0.975rem;
+}
+.cite {
+  margin: 0 2px;
+  padding: 0 6px;
+  border: 1px solid var(--blue);
+  background: var(--blue-wash);
+  color: var(--blue);
+  font-family: var(--font-mono-stack);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.cite:hover {
+  background: var(--blue);
+  color: var(--pad);
+}

@@ -1,0 +1,407 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-27T18:56:14+00:00",
+  "title": "Design System: Yubo Zhao, Engineering Computation Pad",
+  "extensions": {
+    "colorMeta": {
+      "pad": {
+        "role": "neutral",
+        "displayName": "Pad Green",
+        "canonical": "#e5edd9",
+        "tonalRamp": [
+          "oklch(15% 0.02 128)",
+          "oklch(27% 0.03 128)",
+          "oklch(39% 0.035 128)",
+          "oklch(51% 0.04 128)",
+          "oklch(63% 0.04 128)",
+          "oklch(75% 0.035 128)",
+          "oklch(87% 0.03 128)",
+          "oklch(94% 0.025 128)"
+        ]
+      },
+      "pad-fill": {
+        "role": "neutral",
+        "displayName": "Pad Fill",
+        "canonical": "rgb(229 237 217 / 0.94)"
+      },
+      "grid-minor": {
+        "role": "neutral",
+        "displayName": "Grid Minor (20px)",
+        "canonical": "rgb(88 132 66 / 0.1)"
+      },
+      "grid-major": {
+        "role": "neutral",
+        "displayName": "Grid Major (100px)",
+        "canonical": "rgb(88 132 66 / 0.2)"
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Graphite Ink",
+        "canonical": "#1d2326",
+        "tonalRamp": [
+          "oklch(15% 0.01 230)",
+          "oklch(25% 0.012 230)",
+          "oklch(37% 0.014 230)",
+          "oklch(49% 0.014 230)",
+          "oklch(61% 0.012 230)",
+          "oklch(73% 0.01 230)",
+          "oklch(85% 0.006 230)",
+          "oklch(95% 0.003 230)"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Graphite",
+        "canonical": "#435046",
+        "tonalRamp": [
+          "oklch(15% 0.015 150)",
+          "oklch(27% 0.02 150)",
+          "oklch(41% 0.024 150)",
+          "oklch(53% 0.024 150)",
+          "oklch(65% 0.02 150)",
+          "oklch(76% 0.016 150)",
+          "oklch(87% 0.01 150)",
+          "oklch(95% 0.005 150)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Ink Rule",
+        "canonical": "#1d2326"
+      },
+      "rule-soft": {
+        "role": "neutral",
+        "displayName": "Soft Rule",
+        "canonical": "rgb(29 35 38 / 0.28)"
+      },
+      "check-red": {
+        "role": "tertiary",
+        "displayName": "Red Check Ink",
+        "canonical": "#b42d1a",
+        "tonalRamp": [
+          "oklch(15% 0.05 32)",
+          "oklch(27% 0.09 32)",
+          "oklch(39% 0.13 32)",
+          "oklch(51% 0.16 32)",
+          "oklch(63% 0.15 32)",
+          "oklch(75% 0.1 32)",
+          "oklch(86% 0.05 32)",
+          "oklch(95% 0.02 32)"
+        ]
+      },
+      "pen-blue": {
+        "role": "secondary",
+        "displayName": "Blue-Black Pen",
+        "canonical": "#1d3787",
+        "tonalRamp": [
+          "oklch(15% 0.05 265)",
+          "oklch(25% 0.09 265)",
+          "oklch(36% 0.13 265)",
+          "oklch(48% 0.14 265)",
+          "oklch(60% 0.12 265)",
+          "oklch(73% 0.08 265)",
+          "oklch(85% 0.04 265)",
+          "oklch(95% 0.015 265)"
+        ]
+      },
+      "pen-blue-wash": {
+        "role": "secondary",
+        "displayName": "Pen Wash",
+        "canonical": "rgb(29 55 135 / 0.1)"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name on Sheet 01 only, in condensed drafting caps."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Sheet titles, problem titles and the sign-off line."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Experience entries, appendix cards, figure and BOM group headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at 1.125rem / 1.6, capped at 62 to 65ch."
+      },
+      "body-lead": {
+        "displayName": "Lead",
+        "purpose": "Hero thesis and profile lead."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels inside ruled cells, sheet meta, sample notes, colophon."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Buttons, nav link cells and hero text links."
+      },
+      "measure": {
+        "displayName": "Measure",
+        "purpose": "Code, HTTP lines, coordinates, sheet counter, row numbers and used-in problem references; never lists of words."
+      },
+      "body-note": {
+        "displayName": "Note",
+        "purpose": "Materials and focus lists, figure captions, the Also in stock line and sub-lines; lists joined with a middle dot bound to the previous item."
+      },
+      "signature": {
+        "displayName": "Signature",
+        "purpose": "Body italic in pen blue for the Prepared-by name in the witness block only."
+      },
+      "body-compact": {
+        "displayName": "Compact",
+        "purpose": "Compact worked rows and hero facts values."
+      },
+      "category": {
+        "displayName": "Category",
+        "purpose": "Sentence-case category line under each problem title, body face 500 in soft graphite."
+      },
+      "table-head": {
+        "displayName": "Table Head",
+        "purpose": "Ruled table header cells."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing curve for every transition and authored motion."
+      },
+      {
+        "name": "dur-fast",
+        "value": "160ms",
+        "purpose": "Colour and 1px transform state changes on buttons and nav cells."
+      },
+      {
+        "name": "dur",
+        "value": "320ms",
+        "purpose": "Background change on cited tutor pages."
+      },
+      {
+        "name": "gate-step",
+        "value": "520ms",
+        "purpose": "Interval between gate rows writing out on Sheet 01."
+      },
+      {
+        "name": "ink-in",
+        "value": "460ms clip-path inset wipe, left to right",
+        "purpose": "Each gate row body writing itself out."
+      },
+      {
+        "name": "stamp-land",
+        "value": "420ms, scale 1.6 to 1, blur 2px to 0, keeps its tilt",
+        "purpose": "A struck stamp landing (BLOCKED, VERIFIED)."
+      },
+      {
+        "name": "circle-draw",
+        "value": "420ms stroke-dashoffset",
+        "purpose": "Red circle drawn round the selected BOM index cell."
+      },
+      {
+        "name": "reveal-fallback",
+        "value": "3s",
+        "purpose": "Reveals held gate rows if client scripts never run."
+      },
+      {
+        "name": "motion-off",
+        "value": "prefers-reduced-motion: reduce OR html[data-motion=\"paused\"]",
+        "purpose": "Removes all animations and transitions; final states render at once; crosshair disabled."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "crosshair-min",
+        "value": "1024px (with pointer: fine)"
+      },
+      {
+        "name": "stack",
+        "value": "1023px"
+      },
+      {
+        "name": "nav-menu",
+        "value": "899px"
+      },
+      {
+        "name": "phone",
+        "value": "699px"
+      },
+      {
+        "name": "narrow",
+        "value": "399px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Solid graphite drafting rectangle for the one main action in an area (Résumé).",
+      "html": "<a class=\"ds-btn ds-btn--primary\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 17V3\"/><path d=\"m6 11 6 6 6-6\"/><path d=\"M19 21H5\"/></svg> Résumé</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 2px solid var(--ink, #1d2326); border-radius: 0; background: var(--pad, #e5edd9); color: var(--ink, #1d2326); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1), transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn--primary { background: var(--ink, #1d2326); color: var(--pad, #e5edd9); } .ds-btn--primary:hover { background: var(--blue, #1d3787); border-color: var(--blue, #1d3787); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2px solid var(--blue, #1d3787); outline-offset: 3px; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Ruled outline button on pad; inverts to graphite on hover. Pressed toggles turn pen blue.",
+      "html": "<button class=\"ds-btn2\" type=\"button\">Replay</button> <button class=\"ds-btn2\" type=\"button\" aria-pressed=\"true\">Apply fix</button>",
+      "css": ".ds-btn2 { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 2px solid var(--ink, #1d2326); border-radius: 0; background: var(--pad, #e5edd9); color: var(--ink, #1d2326); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1), transform 160ms cubic-bezier(0.16,1,0.3,1); } .ds-btn2:hover { background: var(--ink, #1d2326); color: var(--pad, #e5edd9); } .ds-btn2:active { transform: translateY(1px); } .ds-btn2:focus-visible { outline: 2px solid var(--blue, #1d3787); outline-offset: 3px; } .ds-btn2[aria-pressed='true'] { background: var(--blue, #1d3787); border-color: var(--blue, #1d3787); color: var(--pad, #e5edd9); }"
+    },
+    {
+      "name": "Rubber Stamps",
+      "kind": "custom",
+      "refersTo": "stamp-fail",
+      "description": "Tilted, multiplied stamps: red for failure, blue for passing, graphite for neutral status.",
+      "html": "<span class=\"ds-stamp ds-stamp--red\" style=\"--tilt:-8deg\">Blocked</span> <span class=\"ds-stamp ds-stamp--blue\" style=\"--tilt:-5deg\">Verified</span> <span class=\"ds-stamp\" style=\"--tilt:-3deg\">Prototype</span>",
+      "css": ".ds-stamp { display: inline-block; padding: 4px 12px; border: 3px solid currentColor; color: var(--ink, #1d2326); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.5rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1.1; text-transform: uppercase; white-space: nowrap; transform: rotate(var(--tilt, -4deg)); mix-blend-mode: multiply; margin: 8px; } .ds-stamp--red { color: var(--red, #b42d1a); } .ds-stamp--blue { color: var(--blue, #1d3787); }"
+    },
+    {
+      "name": "Boxed Answer",
+      "kind": "custom",
+      "refersTo": "answer-box",
+      "description": "The double rule drawn round a computed result only: problem Result rows, the tensor retained-memory total, the experience 3x result.",
+      "html": "<span class=\"ds-answer\">Result value</span> <span class=\"ds-answer ds-answer--large\">Placed</span>",
+      "css": ".ds-answer { display: inline-block; margin: 4px; padding: 5px 12px; border: 1px solid var(--ink, #1d2326); outline: 1px solid var(--ink, #1d2326); outline-offset: 3px; color: var(--ink, #1d2326); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; letter-spacing: 0.03em; line-height: 1.25; text-transform: uppercase; } .ds-answer--large { font-size: 2.5rem; line-height: 1; }"
+    },
+    {
+      "name": "Title-Block Nav",
+      "kind": "nav",
+      "refersTo": "title-nav",
+      "description": "The drawing's ruled title strip used as sticky navigation.",
+      "html": "<nav class=\"ds-tnav\"><a class=\"ds-tnav__mark\" href=\"#\">YZ</a><div class=\"ds-tnav__cell\"><span class=\"ds-tnav__label\">Engineer</span><span class=\"ds-tnav__value\">Yubo Zhao</span></div><div class=\"ds-tnav__links\"><a href=\"#\" aria-current=\"location\">Problems</a><a href=\"#\">Results</a><a href=\"#\">Contact</a></div><div class=\"ds-tnav__cell\"><span class=\"ds-tnav__label\">Sheet</span><span class=\"ds-tnav__sheet\">03 / 07</span></div></nav>",
+      "css": ".ds-tnav { display: grid; grid-template-columns: 60px 200px 1fr 140px; height: 60px; border: 2px solid var(--ink, #1d2326); background: var(--pad, #e5edd9); color: var(--ink, #1d2326); } .ds-tnav__mark { display: grid; place-items: center; background: var(--ink, #1d2326); color: var(--pad, #e5edd9); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.5rem; font-weight: 700; text-decoration: none; } .ds-tnav__mark:hover { background: var(--blue, #1d3787); } .ds-tnav__cell { display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 0 16px; border-left: 1px solid var(--ink, #1d2326); } .ds-tnav__label { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft, #435046); } .ds-tnav__value { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.125rem; font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: 0.04em; } .ds-tnav__sheet { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.95rem; } .ds-tnav__links { display: flex; border-left: 1px solid var(--ink, #1d2326); } .ds-tnav__links a { display: flex; flex: 1; align-items: center; justify-content: center; padding: 0 12px; border-right: 1px solid rgb(29 35 38 / 0.28); color: var(--ink, #1d2326); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; transition: background-color 160ms cubic-bezier(0.16,1,0.3,1), color 160ms cubic-bezier(0.16,1,0.3,1); } .ds-tnav__links a:last-child { border-right: 0; } .ds-tnav__links a:hover { background: rgb(29 55 135 / 0.1); color: var(--blue, #1d3787); } .ds-tnav__links a[aria-current='location'] { background: var(--ink, #1d2326); color: var(--pad, #e5edd9); } .ds-tnav a:focus-visible { outline: 2px solid var(--blue, #1d3787); outline-offset: -4px; }"
+    },
+    {
+      "name": "Title Block",
+      "kind": "card",
+      "refersTo": "title-block-cell",
+      "description": "Ruled grid of labelled cells used for profile facts and contact.",
+      "html": "<dl class=\"ds-tblock\"><div><dt>Program</dt><dd>Program value</dd></div><div><dt>Seeking</dt><dd>Role value</dd></div><div><dt>Location</dt><dd>Location value</dd></div><div><dt>Status</dt><dd>Status value</dd></div></dl>",
+      "css": ".ds-tblock { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border: 2px solid var(--ink, #1d2326); background: rgb(229 237 217 / 0.94); } .ds-tblock > div { display: grid; gap: 4px; padding: 10px 14px; border-right: 1px solid rgb(29 35 38 / 0.28); border-bottom: 1px solid rgb(29 35 38 / 0.28); } .ds-tblock dt { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft, #435046); } .ds-tblock dd { margin: 0; font-family: Barlow, system-ui, sans-serif; font-weight: 500; color: var(--ink, #1d2326); }"
+    },
+    {
+      "name": "Ruled Table",
+      "kind": "custom",
+      "refersTo": "ruled-table-cell",
+      "description": "Results and bill-of-materials tables: 2px frame, soft row rules, label-caps header, mono row numbers.",
+      "html": "<table class=\"ds-table\"><thead><tr><th>No.</th><th>Event</th><th>Result</th></tr></thead><tbody><tr><td class=\"ds-table__no\">01</td><th>Competition A</th><td class=\"ds-table__res\">Placed</td></tr><tr data-active=\"true\"><td class=\"ds-table__no\">02</td><th>Competition B</th><td class=\"ds-table__res\">Finalist</td></tr></tbody></table>",
+      "css": ".ds-table { width: 100%; border-collapse: collapse; border: 2px solid var(--ink, #1d2326); background: rgb(229 237 217 / 0.94); font-family: Barlow, system-ui, sans-serif; color: var(--ink, #1d2326); font-variant-numeric: tabular-nums; } .ds-table th, .ds-table td { padding: 12px 16px; border-bottom: 1px solid rgb(29 35 38 / 0.28); text-align: left; vertical-align: top; } .ds-table thead th { border-bottom: 2px solid var(--ink, #1d2326); color: var(--ink-soft, #435046); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; } .ds-table tbody th { font-weight: 600; } .ds-table__no { width: 64px; color: var(--ink-soft, #435046); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.85rem; } .ds-table__res { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1.125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; } .ds-table tr[data-active='true'] { background: rgb(29 55 135 / 0.1); } .ds-table tbody tr:hover { background: rgb(29 55 135 / 0.1); }"
+    },
+    {
+      "name": "Worked Problem Rows with Materials Line",
+      "kind": "custom",
+      "refersTo": "materials-line",
+      "description": "Given / Find / Result rows under a 2px rule, closed by a body-face materials line keyed MATERIALS.",
+      "html": "<dl class=\"ds-worked\"><div><dt>Given</dt><dd>The given conditions.</dd></div><div><dt>Find</dt><dd>The quantity sought.</dd></div><div><dt>Result</dt><dd><span class=\"ds-worked__box\">Boxed result</span></dd></div></dl><div class=\"ds-materials\"><span class=\"ds-materials__key\">Materials</span><span>Tool A · Tool B · Tool C</span></div>",
+      "css": ".ds-worked { margin: 0; font-size: 1.125rem; line-height: 1.6; border-top: 2px solid var(--ink, #1d2326); font-family: Barlow, system-ui, sans-serif; color: var(--ink, #1d2326); } .ds-worked > div { display: grid; grid-template-columns: 100px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid rgb(29 35 38 / 0.28); } .ds-worked dt { padding-top: 2px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; } .ds-worked dd { margin: 0; max-width: 62ch; } .ds-worked__box { display: inline-block; padding: 5px 12px; border: 1px solid var(--ink, #1d2326); outline: 1px solid var(--ink, #1d2326); outline-offset: 3px; font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-weight: 600; text-transform: uppercase; } .ds-materials { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 20px; padding: 12px 0; border-bottom: 2px solid var(--ink, #1d2326); font-family: Barlow, system-ui, sans-serif; font-size: 1rem; color: var(--ink, #1d2326); } .ds-materials__key { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Capability Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Small ruled chip naming a capability or stack item.",
+      "html": "<ul class=\"ds-tags\"><li>Capability A</li><li>Capability B</li><li>Capability C</li></ul>",
+      "css": ".ds-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-tags li { padding: 2px 10px; border: 1px solid var(--ink, #1d2326); border-radius: 0; background: rgb(229 237 217 / 0.94); color: var(--ink, #1d2326); font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }"
+    },
+    {
+      "name": "Witnessed Sign-off",
+      "kind": "custom",
+      "refersTo": "witness-signature",
+      "description": "Three ruled cells under the last sheet's sign-off: Prepared by (pen-blue italic signature), Revision, Next step.",
+      "html": "<dl class=\"ds-witness\"><div><dt>Prepared by</dt><dd class=\"ds-witness__sig\">Yubo Zhao</dd></div><div><dt>Revision</dt><dd>November 2026</dd></div><div><dt>Next step</dt><dd><a href=\"#\">Résumé</a> · <a href=\"#\">Email</a></dd></div></dl>",
+      "css": ".ds-witness { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; margin: 0; font-family: Barlow, system-ui, sans-serif; color: var(--ink, #1d2326); } .ds-witness > div { display: grid; gap: 6px; } .ds-witness dt { font-family: 'Barlow Condensed', 'Arial Narrow', sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft, #435046); } .ds-witness dd { margin: 0; padding: 0 4px 6px; border-bottom: 1px solid var(--ink, #1d2326); font-size: 1.25rem; } .ds-witness__sig { font-style: italic; color: var(--blue, #1d3787); } .ds-witness a { color: var(--blue, #1d3787); text-decoration: underline; text-underline-offset: 0.22em; } .ds-witness a:hover { text-decoration-thickness: 2px; } .ds-witness a:focus-visible { outline: 2px solid var(--blue, #1d3787); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Witnessed Computation Pad",
+    "overview": "The site is a stack of numbered sheets torn from an engineer's green computation pad. Graphite ink sits on a ruled 5 mm grid; each project is set out the way a worked problem is set out on paper (Given, Find, Solution, Limits, then a result with a double rule drawn round it). Structure is carried by drawn rules, not by surfaces: ruled title blocks, header strips, tables and boxed answers do the work that cards and shadows do elsewhere. The page is light, dense in the way a good drawing sheet is dense, and every mark has a job.\n\nColour behaves like the pens on the desk. Graphite is the default; blue-black pen marks things that pass, links and anything the visitor is currently pointing at; red check ink appears only where something failed, where a stamp is struck, or where a mark is circled. Display type is condensed drafting caps; body type is a plain humanist sans; monospace is reserved for code and measurements. Motion is sparse and authored: the first sheet writes out a gate check line by line and a stamp lands; nothing else moves on its own.\n\nThis world replaces the site's previous dark, lime-accented look. It is not a dark name-hero over a card grid, and it does not use rounded corners, drop shadows, gradient fills or frosted glass.",
+    "keyCharacteristics": [
+      "Pale pad green ground with a visible 20px minor / 100px major grid, aligned to the 1200px sheet.",
+      "Square corners everywhere (0px); depth is drawn with 1px, 2px and 3px ink rules.",
+      "Three inks with strict jobs: graphite, blue-black pen, red check ink.",
+      "Condensed uppercase drafting caps for display, labels and actions.",
+      "Boxed answers (double rule) round computed results only, rubber stamps for verdicts and status, ruled title blocks and ruled tables as the recurring furniture.",
+      "One authored motion sequence (gate write-out and stamp landing); everything else is a state change."
+    ],
+    "rules": [
+      {
+        "name": "The Red Means Wrong Rule",
+        "body": "Red check ink is reserved for failures, struck stamps and circled marks. It never decorates, never marks a link, never colours a heading or a passing state. If nothing failed and nothing was circled, there is no red on the screen.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pen Points Rule",
+        "body": "Blue-black pen marks what passes and what the visitor can act on or is pointing at (links, focus, hover washes, pressed toggles); the one written mark in it is the Prepared-by signature. It is never used as a decorative fill.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Pens Rule",
+        "body": "No fourth hue. New states are expressed with graphite, pen blue, red check ink and their washes, or with rule weight.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lettered Caps Rule",
+        "body": "Every heading, label and action is uppercase condensed Barlow; running prose never is.",
+        "section": "typography"
+      },
+      {
+        "name": "The Labels Live In Cells Rule",
+        "body": "Small-caps labels sit inside a ruled cell or strip next to the value they name (title blocks, table heads, the sheet strip). They are never floated above a heading as a kicker.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Reading Rule",
+        "body": "Text is written to be read at a glance: short, plain sentences in the body face at 1.125rem and 1.6 line height. Caps are for labels, keys, actions and stamps only, never for a sentence or a category line. No text is set below 0.8125rem (13px).",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Measures Rule",
+        "body": "Monospace is for code, coordinates and counts. It is not a display or decoration face, and lists of materials, skills or disciplines are words, so they are set in the body face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Drawn Not Lifted Rule",
+        "body": "Separation comes from rule weight and pad fill, never from shadow. If a surface needs to read as on top, it gets a heavier rule and a solid pad fill.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Grid Is Material Rule",
+        "body": "The ruled grid is drawn with hard-stop 1px CSS gradients; that is the pad itself, not a gradient fill, and it stays visible behind content everywhere except under sticky and modal surfaces.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Box Means Answer Rule",
+        "body": "The double rule goes round a result that was worked out, and nothing else. A verdict is stamped, a table value is lettered; neither is boxed.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do keep every corner square (0px) and draw structure with 1px, 2px and 3px ink rules.",
+      "Do align sheets to the 20px = 5 mm grid and keep the 1200px container edges on major 100px lines.",
+      "Do set out each project as a worked problem (Given, Find, Solution, Limits, boxed Result) with a materials line and a drawn figure.",
+      "Do use red check ink only for failures, struck stamps and circled marks; use pen blue for passing checks, links, focus and hover.",
+      "Do put bordered furniture on `pad-fill` and anything sticky or modal on solid `pad`.",
+      "Do honour both `prefers-reduced-motion` and `data-motion=\"paused\"` by rendering final states without animation.",
+      "Do label synthetic demo data inside figures as sample, in label caps.",
+      "Do keep the double-rule box for computed results; stamp verdicts and letter table values.",
+      "Do join inline lists through the shared middle-dot helper so the dot stays with the item before it.",
+      "Do write short, plain sentences and keep running text at 1.125rem with a 1.6 line height."
+    ],
+    "donts": [
+      "Don't use box shadows, gradient fills, backdrop blur or glass surfaces; the hard-stop grid lines are the only gradients, and the only blur is the 2px landing blur of a struck stamp.",
+      "Don't round corners on buttons, cards, tables, inputs or stamps.",
+      "Don't use red for emphasis, links, headings or anything that passed.",
+      "Don't add a fourth hue or a dark theme to this world.",
+      "Don't float small-caps kicker labels above headings; labels live inside ruled cells.",
+      "Don't set display or decorative text, or lists of materials and skills, in monospace.",
+      "Don't add ambient or scroll-triggered motion beyond the gate run, the stamp landing, the BOM circle and the pointer-following crosshair.",
+      "Don't return to a dark name-hero over a grid of cards.",
+      "Don't set sentences or category lines in tracked caps, or any text below 0.8125rem (13px)."
+    ]
+  }
+}

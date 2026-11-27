@@ -1,0 +1,186 @@
+/* Tensor storage and observe-act loop figures */
+/* Tensor storage */
+.tensor__code {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tensor__line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.tensor__line input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--blue);
+}
+.tensor__store {
+  margin-left: auto;
+  color: var(--ink-soft);
+}
+.tensor__map {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.tensor__storage {
+  transition: opacity var(--dur) var(--ease-out);
+}
+.tensor__storage[data-live="false"] {
+  opacity: 0.35;
+}
+.tensor__strips {
+  display: grid;
+  grid-template-rows: repeat(8, 10px);
+  margin-top: 6px;
+  border: 1px solid var(--rule);
+  background: rgb(255 255 255 / 0.4);
+}
+.tensor__strip {
+  display: flex;
+  border-bottom: 1px solid var(--rule-soft);
+}
+.tensor__strip:last-child {
+  border-bottom: 0;
+}
+.tensor__ref {
+  flex: 1;
+}
+.tensor__swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--rule);
+}
+.tensor__ref--a {
+  background: rgb(29 35 38 / 0.55);
+}
+.tensor__ref--b {
+  background: rgb(29 55 135 / 0.6);
+}
+.tensor__ref--c {
+  background: rgb(29 55 135 / 0.3);
+}
+.tensor__ref--d {
+  background: rgb(29 35 38 / 0.3);
+}
+.tensor__totals {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 16px 0 0;
+  border: 1px solid var(--rule);
+}
+.tensor__totals > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 8px 12px;
+}
+.tensor__totals > div + div {
+  border-left: 1px solid var(--rule);
+}
+.tensor__totals dd {
+  justify-self: start;
+  margin: 0;
+  font-family: var(--font-display-stack);
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+.tensor__totals dd.answer-box {
+  margin: 4px;
+  font-size: 1.5rem;
+}
+
+/* Observe-act loop */
+.loop__ring {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.loop__node:nth-child(3) {
+  grid-area: 2 / 2;
+}
+.loop__node:nth-child(4) {
+  grid-area: 2 / 1;
+}
+.loop__node {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  background: var(--pad);
+  transition: background-color var(--dur) var(--ease-out);
+}
+.loop__node[data-done="true"] {
+  border-color: var(--blue);
+}
+.loop__node[data-active="true"] {
+  outline: 2px solid var(--blue);
+  outline-offset: -2px;
+  background: var(--blue-wash);
+}
+.loop__idx {
+  color: var(--ink-soft);
+}
+.loop__title {
+  font-family: var(--font-display-stack);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.loop__detail {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+.loop__packet {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  background: rgb(255 255 255 / 0.4);
+}
+.loop__packet code {
+  min-height: 2.6em;
+  overflow-wrap: anywhere;
+}
+.loop__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+.loop__stamp {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 699px) {
+  .fig {
+    padding: 14px;
+  }
+  .tensor__totals {
+    grid-template-columns: 1fr;
+  }
+  .tensor__totals > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .tensor__line code {
+    font-size: 0.8125rem;
+  }
+  .loop__ring {
+    grid-template-columns: 1fr;
+  }
+  .loop__node:nth-child(3),
+  .loop__node:nth-child(4) {
+    grid-area: auto;
+  }
+}

@@ -1,0 +1,119 @@
+/* The live gate run */
+.gate {
+  padding: 4px 20px 20px;
+}
+.gate__rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.gate__row {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  min-height: 58px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--rule-soft);
+}
+.gate__label {
+  font-family: var(--font-display-stack);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gate__row[data-shown="false"] .gate__label {
+  color: var(--ink-soft);
+}
+.gate__row[data-shown="false"] .gate__body {
+  visibility: hidden;
+}
+.gate__row[data-shown="true"] .gate__body {
+  animation: ink-in 460ms var(--ease-out) both;
+}
+.gate__body {
+  display: block;
+}
+.gate__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.gate__mark {
+  flex: none;
+}
+.gate__mark--pass,
+.is-pass {
+  color: var(--blue);
+}
+.gate__mark--fail,
+.is-fail {
+  color: var(--red);
+}
+.gate__http code {
+  overflow-wrap: anywhere;
+}
+.gate__http {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gate__patch {
+  display: block;
+  margin-top: 6px;
+  color: var(--blue);
+}
+.gate__verdict {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.gate__stamp {
+  font-size: 2rem;
+}
+.stamp--land {
+  animation: stamp-land 420ms var(--ease-out) both;
+}
+.gate__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* With scripts and motion available, hold the gate rows until the client run writes them out,
+   so the prerendered final state never flashes. A late fallback reveals them if scripts fail. */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-js]:not([data-motion="paused"]) .gate[data-live="false"] .gate__body,
+  html[data-js]:not([data-motion="paused"]) .gate[data-live="false"] .gate__stamp {
+    visibility: hidden;
+    animation: reveal-fallback 0s 3s forwards;
+  }
+}
+@keyframes reveal-fallback {
+  to {
+    visibility: visible;
+  }
+}
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  border-color: var(--rule-soft);
+  color: var(--ink-soft);
+  background: transparent;
+}
+
+@media (max-width: 699px) {
+  .gate {
+    padding-inline: 14px;
+  }
+  .gate .gate__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .gate .gate__stamp {
+    font-size: 1.25rem;
+    margin-left: 6px;
+  }
+}
