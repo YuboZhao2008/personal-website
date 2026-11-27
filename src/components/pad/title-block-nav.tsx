@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Menu, X } from "lucide-react";
 import { navigation, sheets } from "@/data/profile";
 import { pickActiveSheet } from "@/lib/nav/sheet-spy";
@@ -37,8 +37,13 @@ function useActiveSheet(): string {
   return active;
 }
 
+const subscribe = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 export function TitleBlockNav() {
   const active = useActiveSheet();
+  const hydrated = useSyncExternalStore(subscribe, clientReady, serverReady);
   const dialog = useRef<HTMLDialogElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
   const navigatedFromDialog = useRef(false);
@@ -102,7 +107,7 @@ export function TitleBlockNav() {
             {counter}
           </span>
         </div>
-        <button
+        {hydrated ? <button
           ref={toggle}
           type="button"
           className="title-nav__menu"
@@ -111,7 +116,10 @@ export function TitleBlockNav() {
         >
           <Menu size={20} aria-hidden="true" />
           <span className="visually-hidden">Open sheet index</span>
-        </button>
+        </button> : <details className="title-nav__fallback">
+          <summary aria-label="Open sheet index"><Menu size={20} aria-hidden="true" /></summary>
+          <nav aria-label="Sheet index">{links(false)}</nav>
+        </details>}
       </div>
       <dialog
         ref={dialog}

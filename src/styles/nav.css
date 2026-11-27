@@ -80,6 +80,7 @@
   background: var(--ink);
   color: var(--pad);
 }
+.title-nav__fallback { display: none; }
 .title-nav__menu,
 .title-nav__close {
   display: none;
@@ -138,6 +139,23 @@
   .title-nav__links {
     display: none;
   }
+  .title-nav__fallback { display: block; }
+  .title-nav:has(.title-nav__fallback[open]) { position: relative; }
+  .title-nav__fallback summary {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    cursor: pointer;
+    border-left: 1px solid var(--rule);
+  }
+  .title-nav__fallback nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    background: var(--pad);
+    border-bottom: 2px solid var(--rule);
+  }
+  .title-nav__fallback nav a { padding: 10px 20px; }
   .title-nav__menu {
     display: grid;
   }

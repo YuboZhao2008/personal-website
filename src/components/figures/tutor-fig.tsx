@@ -11,13 +11,13 @@ const PAGE_CONTENT: Record<PageNo, { readonly heading: string; readonly text: st
   13: { heading: "7.1 Descent directions", text: "The negative gradient points along the steepest local decrease of the loss." },
   14: { heading: "7.2 Step size", text: "Each update moves the parameters against the gradient, scaled by the step size η.", formula: "θ(t+1) = θ(t) − η ∇L(θ(t))" },
   15: { heading: "7.3 Smoothness", text: "A loss is L-smooth when its gradient changes by at most L per unit of distance." },
-  16: { heading: "7.4 Convergence", text: "For an L-smooth loss, a step size below 2 / L guarantees the loss decreases.", formula: "0 < η < 2 / L" },
+  16: { heading: "7.4 Convergence", text: "For an L-smooth loss, gradient descent with 0 < η < 2/L strictly decreases the loss when the gradient is nonzero. At a stationary point the update leaves it unchanged.", formula: "0 < η < 2 / L" },
   17: { heading: "7.5 Schedules", text: "Decaying η trades early speed for late stability." },
 };
 
-const QUESTION = "Why does η decide whether this converges?";
+const QUESTION = "How does η affect the loss after one update?";
 const ANSWER =
-  "If η is too large, each update overshoots the minimum and the loss oscillates or diverges [p. 14]. For an L-smooth loss, the loss is guaranteed to decrease when η < 2/L, derived on [p. 16].";
+  "The step size η scales how far the update moves against the gradient [p. 14]. For an L-smooth loss and a nonzero gradient, any step size in (0, 2/L) guarantees a lower loss after the update [p. 16].";
 
 export function TutorFig() {
   const [page, setPage] = useState<PageNo>(14);
@@ -32,6 +32,7 @@ export function TutorFig() {
     setPage(target as PageNo);
     setCited(target);
     pageRef.current?.focus({ preventScroll: true });
+    pageRef.current?.scrollIntoView({ block: "nearest" });
   }
 
   return (

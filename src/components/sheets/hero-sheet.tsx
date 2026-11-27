@@ -62,7 +62,7 @@ export function HeroSheet() {
           <div>
             <dt className="label">Record</dt>
             <dd>
-              IOAI 2025 · Team Canada. FTC World Championship · 2nd globally, 2024 (team).
+              IOAI 2025 · Team Canada. Hawk (Team 19836) · finalist alliance, 2024 FTC World Championship.
             </dd>
           </div>
         </dl>

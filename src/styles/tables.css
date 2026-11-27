@@ -175,21 +175,18 @@
     grid-template-columns: 1fr;
   }
   .bom__index {
-    grid-template-columns: repeat(5, 1fr);
+    position: static;
+    grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
   }
-  .bom__index li:nth-child(5) {
-    border-right: 0;
-  }
-  .bom__index li:nth-child(-n + 5) {
-    border-bottom: 1px solid var(--rule-soft);
+  .bom__index li {
+    border: 1px solid var(--rule-soft);
   }
   .bom__index-title {
-    display: none;
+    display: block;
+    overflow: visible;
   }
   .bom__index a {
     min-height: 48px;
-    align-items: center;
-    justify-content: center;
   }
 }
 @media (max-width: 699px) {

@@ -45,7 +45,7 @@ export async function contentChecks(browser) {
       const ftc = rows.filter({ hasText: "FTC World Championship" });
       assert.equal(await ftc.count(), 1);
       assert((await text(ftc)).includes("3×"));
-      assert((await text(ftc)).includes("2nd Place Globally — 2024"));
+      assert((await text(ftc)).includes("2024 World Championship finalist alliance"));
       const vex = rows.filter({ hasText: "VEX IQ" });
       assert.equal(await vex.count(), 1);
       assert((await text(vex)).includes("Dallas · Grade 8"));
@@ -66,6 +66,9 @@ export async function contentChecks(browser) {
       async (page) => {
         assert.equal(await text(page.locator("h1")), "Yubo Zhao");
         await assertProblems(page);
+        await page.locator(".title-nav__fallback summary").click();
+        await page.locator(".title-nav__fallback").getByRole("link", { name: "Projects" }).click();
+        assert.equal(new URL(page.url()).hash, "#problems");
         const gate = page.getByTestId("gate-run");
         assert.equal(await gate.getAttribute("data-verdict"), "blocked");
         assert((await text(gate.locator(".stamp"))).includes("Blocked"));

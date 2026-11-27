@@ -86,27 +86,6 @@ export const profile = {
       ],
     },
     {
-      id: "ftc",
-      title: "Robotics Team Member",
-      organization: "FIRST Tech Challenge",
-      period: "Three consecutive seasons",
-      year: null,
-      category: "INTERNATIONAL ROBOTICS",
-      statement: "Three consecutive FTC World Championship qualifications.",
-      result: {
-        value: "3×",
-        label: "WORLD CHAMPIONSHIP QUALIFIER",
-        detail: "2nd Place Globally — 2024 · team result",
-      },
-      description:
-        "Worked with teammates across software, mechanical, electrical, and strategy on a competition robot for autonomous and driver-controlled operation. The team’s work involved sensor integration, autonomous-control logic, debugging, and iterative performance tuning for international competition.",
-      disciplines: [
-        "Autonomous control",
-        "Sensor integration",
-        "Performance tuning",
-      ],
-    },
-    {
       id: "quant-internship",
       title: "Machine Learning / Quantitative Research Intern",
       organization: "Shaanxi Shun Yicheng Investment Management Co., Ltd.",
@@ -122,6 +101,27 @@ export const profile = {
         "Backtesting",
         "Signal validation",
         "Generalization",
+      ],
+    },
+    {
+      id: "ftc",
+      title: "Robotics Team Member",
+      organization: "FIRST Tech Challenge",
+      period: "Three consecutive seasons",
+      year: null,
+      category: "INTERNATIONAL ROBOTICS",
+      statement: "Three consecutive FTC World Championship qualifications.",
+      result: {
+        value: "3×",
+        label: "WORLD CHAMPIONSHIP QUALIFIER",
+        detail: "2024 World Championship finalist alliance · Hawk (Team 19836)",
+      },
+      description:
+        "Worked with teammates across software, mechanical, electrical, and strategy on a competition robot for autonomous and driver-controlled operation. The team’s work involved sensor integration, autonomous-control logic, debugging, and iterative performance tuning for international competition.",
+      disciplines: [
+        "Autonomous control",
+        "Sensor integration",
+        "Performance tuning",
       ],
     },
   ] satisfies Experience[],
@@ -140,11 +140,19 @@ export const profile = {
       detail: "Team member",
     },
     {
+      id: "can-ai",
+      title: "CAN AI · Senior Division",
+      shortTitle: "CAN AI",
+      year: 2025,
+      result: "Silver",
+      detail: "Team YBA · team medal",
+    },
+    {
       id: "ftc",
       verificationUrl: null,
       team: null,
       teamNumber: null,
-      resultDetail: "2nd Place Globally — 2024 · team result",
+      resultDetail: "2024 World Championship finalist alliance · Hawk (Team 19836)",
       scope: null,
       title: "FTC World Championship",
       shortTitle: "FTC WORLD",
@@ -279,11 +287,11 @@ export const sheets: readonly SheetLink[] = [
   { id: "home", label: "Gate run", href: "#home" },
   { id: "profile", label: "Profile", href: "#profile" },
   { id: "experience", label: "Experience", href: "#experience" },
-  { id: "problems", label: "Problems", href: "#problems" },
+  { id: "problems", label: "Projects", href: "#problems" },
   { id: "appendix", label: "Appendix", href: "#appendix" },
   { id: "results", label: "Results", href: "#results" },
   { id: "materials", label: "Materials", href: "#materials" },
-  { id: "contact", label: "Sign-off", href: "#contact" },
+  { id: "contact", label: "Contact", href: "#contact" },
 ];
 
 /** The sheets linked from the title-block navigation. */

@@ -33,7 +33,7 @@ export function BomTables({ groups, problems }: BomTablesProps) {
       <ol className="bom__index" aria-label="Problems" data-testid="bom-index">
         {problems.map((p) => (
           <li key={p.number} data-circled={used.has(p.number)}>
-            <a href={`#problem-${p.number}`}>
+            <a href={`#problem-${p.number}`} aria-label={`Project ${p.number}: ${p.title}`}>
               <span className="bom__index-no">{p.number}</span>
               <span className="bom__index-title">{p.title}</span>
             </a>
