@@ -49,7 +49,7 @@ export const profile = {
   socials: {
     github: "https://github.com/YuboZhao2008" as string | null,
     linkedin: "https://linkedin.com/in/yubozhao-ai" as string | null,
-    email: "bowenzhao2020@gmail.com" as string | null,
+    email: "yubozhao0917@gmail.com" as string | null,
     resume: "/resume.pdf" as string | null,
   },
   // Confirm status and availability before displaying a recruiting term or date.
